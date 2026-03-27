@@ -16,16 +16,23 @@ public class BooksController : ControllerBase
     }
 
     [HttpGet]
-    public IActionResult GetBooks(int pageSize = 5, int pageNum = 1, string sortBy = "")
+    public IActionResult GetBooks(int pageSize = 5, int pageNum = 1, string sortBy = "", [FromQuery] string? categories = null)
     {
         var query = _context.Books.AsQueryable();
+
+        // Filter by categories if provided
+        if (!string.IsNullOrEmpty(categories))
+        {
+            var categoryList = categories.Split(',').Select(c => c.Trim()).ToList();
+            query = query.Where(b => categoryList.Contains(b.Category));
+        }
 
         if (sortBy.Equals("title", StringComparison.OrdinalIgnoreCase))
         {
             query = query.OrderBy(b => b.Title);
         }
 
-        var totalItems = _context.Books.Count();
+        var totalItems = query.Count();
         var books = query
             .Skip((pageNum - 1) * pageSize)
             .Take(pageSize)
@@ -41,5 +48,17 @@ public class BooksController : ControllerBase
         };
 
         return Ok(result);
+    }
+
+    [HttpGet("categories")]
+    public IActionResult GetCategories()
+    {
+        var categories = _context.Books
+            .Select(b => b.Category)
+            .Distinct()
+            .OrderBy(c => c)
+            .ToList();
+
+        return Ok(categories);
     }
 }
