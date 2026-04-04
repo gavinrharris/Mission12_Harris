@@ -13,7 +13,7 @@ function BookCategoryFilter({
     const fetchCategories = async () => {
       try {
         const response = await fetch(
-          'http://localhost:5167/api/books/categories'
+          'https://mission13harris-fbhgcqarcrc9brhp.canadacentral-01.azurewebsites.net/api/books/categories'
         );
         const data = await response.json();
         setCategories(data);

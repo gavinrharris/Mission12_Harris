@@ -6,7 +6,7 @@ import { useCart } from '../context/CartContext';
 import BookCategoryFilter from './BookCategoryFilter';
 import CartSummary from './CartSummary';
 
-const API_URL = 'http://localhost:5167/api/books';
+const API_URL = 'https://mission13harris-fbhgcqarcrc9brhp.canadacentral-01.azurewebsites.net/api/books';
 
 function BookList() {
   const [books, setBooks] = useState<Book[]>([]);

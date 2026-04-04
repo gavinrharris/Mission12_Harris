@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import type { Book } from '../types/Book';
 
-const API_URL = 'http://localhost:5167/api/books';
+const API_URL = 'https://mission13harris-fbhgcqarcrc9brhp.canadacentral-01.azurewebsites.net/api/books';
 
 const emptyBook: Omit<Book, 'bookID'> = {
   title: '',
