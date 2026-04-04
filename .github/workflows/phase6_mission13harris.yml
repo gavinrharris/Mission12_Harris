@@ -1,7 +1,7 @@
 # Docs for the Azure Web Apps Deploy action: https://github.com/Azure/webapps-deploy
 # More GitHub Actions for Azure: https://github.com/Azure/actions
 
-name: Build and deploy ASP.Net Core app to Azure Web App - Mission13Harris
+name: Build and deploy ASP.Net Core app to Azure Web App - mission13harris
 
 on:
   push:
@@ -51,15 +51,15 @@ jobs:
       - name: Login to Azure
         uses: azure/login@v2
         with:
-          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_E1656EF8187A4C57886E8CF7BF6FD7AD }}
-          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_4701DC7BA0A0471987EC97957B2ED9FD }}
-          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_E17300CD3B4C40E68213DFF80D8AAF0A }}
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_951C2F484AF94411AC2504B20F9A8295 }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_1E9112273D104032B2B1247CDB29E6ED }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_5C944F105D6D4A0F83C739C47CBBCD35 }}
 
       - name: Deploy to Azure Web App
         id: deploy-to-webapp
         uses: azure/webapps-deploy@v3
         with:
-          app-name: 'Mission13Harris'
+          app-name: 'mission13harris'
           slot-name: 'Production'
           package: .
           
